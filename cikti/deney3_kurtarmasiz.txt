@@ -1,0 +1,136 @@
+$ ./bin/uretici_tuketici -s -l logs/deney3_kurtarmasiz.log config/deney3_kurtarmasiz.conf
+### AYRINTILI LOG: ilk 300 satır (tamamı çalıştırınca logs/ altında oluşur)
+[    0.0002] AYAR       süre=60 sn, kilit=zit, tut=1 ms, kurtarma=kapalı, izleme=100 ms
+[    0.0002] AYAR       tampon A[5]
+[    0.0002] AYAR       tampon B[5]
+[    0.0002] AYAR       P1   üretici  (üretim) -> A  10 ms
+[    0.0002] AYAR       P2   üretici  (üretim) -> A  10 ms
+[    0.0002] AYAR       P3   üretici  (üretim) -> B  10 ms
+[    0.0002] AYAR       P4   üretici  (üretim) -> B  10 ms
+[    0.0002] AYAR       C1   aktarıcı A -> B  10 ms
+[    0.0002] AYAR       C2   aktarıcı B -> A  10 ms
+[    0.0002] AYAR       C3   aktarıcı A -> B  10 ms
+[    0.0002] AYAR       C4   tüketici A -> (tüketim)  10 ms
+[    0.0002] AYAR       C5   tüketici B -> (tüketim)  10 ms
+[    0.0003] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0003] BEKLEME    C1, A tamponu boş olduğu için bekliyor (R_A bırakıldı)
+[    0.0003] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0004] BEKLEME    C2, B tamponu boş olduğu için bekliyor (R_B bırakıldı)
+[    0.0004] KILIT      İş parçacığı C3, R_A kilidini aldı
+[    0.0004] BEKLEME    C3, A tamponu boş olduğu için bekliyor (R_A bırakıldı)
+[    0.0004] KILIT      İş parçacığı C4, R_A kilidini aldı
+[    0.0004] BEKLEME    C4, A tamponu boş olduğu için bekliyor (R_A bırakıldı)
+[    0.0004] KILIT      İş parçacığı C5, R_B kilidini aldı
+[    0.0004] BEKLEME    C5, B tamponu boş olduğu için bekliyor (R_B bırakıldı)
+[    0.0105] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0105] URETIM     P1, #1 (değer=28) öğesini A tamponuna ekledi [1/5]
+[    0.0105] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0105] KILIT      İş parçacığı C1 uyandı, R_A kilidini yeniden aldı
+[    0.0106] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0106] URETIM     P3, #2 (değer=584) öğesini B tamponuna ekledi [1/5]
+[    0.0106] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0106] KILIT      İş parçacığı P2, R_A kilidini bekliyor
+[    0.0106] KILIT      İş parçacığı P4, R_B kilidini aldı
+[    0.0106] URETIM     P4, #4 (değer=96) öğesini B tamponuna ekledi [2/5]
+[    0.0106] KILIT      İş parçacığı P4, R_B kilidini bıraktı
+[    0.0106] KILIT      İş parçacığı C5 uyandı, R_B kilidini yeniden aldı
+[    0.0106] TUKETIM    C5, #2 (değer=584) öğesini B tamponundan aldı [1/5]
+[    0.0106] KILIT      İş parçacığı C5, R_B kilidini bıraktı
+[    0.0106] KILIT      İş parçacığı C2 uyandı, R_B kilidini yeniden aldı
+[    0.0117] KILIT      İş parçacığı C1, R_B kilidini bekliyor
+[    0.0117] KILIT      İş parçacığı C2, R_A kilidini bekliyor
+[    0.0206] KILIT      İş parçacığı P1, R_A kilidini bekliyor
+[    0.0207] KILIT      İş parçacığı P4, R_B kilidini bekliyor
+[    0.0207] KILIT      İş parçacığı P3, R_B kilidini bekliyor
+[    0.0208] KILIT      İş parçacığı C5, R_B kilidini bekliyor
+[    0.1006] KILITLENME *** KİLİTLENME #1 TESPİT EDİLDİ: 9 iş parçacığı bloke ***
+[    0.1006] KILITLENME   döngüsel bekleme: C1 --(R_B kilidini bekliyor)--> C2
+[    0.1006] KILITLENME   döngüsel bekleme: C2 --(R_A kilidini bekliyor)--> C1
+[    0.1006] KILITLENME   kaynak R_A: sahibi=C1, bekleyenler={P1,P2,C2,C3,C4}, doluluk=1/5
+[    0.1006] KILITLENME   kaynak R_B: sahibi=C2, bekleyenler={P3,P4,C1,C5}, doluluk=1/5
+[    1.0020] BLOKE      C3, 1001 ms'dir A tamponunda veri bekliyor
+[    1.0020] BLOKE      C4, 1001 ms'dir A tamponunda veri bekliyor
+[    1.1022] BLOKE      P1, 1081 ms'dir R_A kilidini bekliyor
+[    1.1022] BLOKE      P2, 1091 ms'dir R_A kilidini bekliyor
+[    1.1022] BLOKE      P3, 1081 ms'dir R_B kilidini bekliyor
+[    1.1022] BLOKE      P4, 1081 ms'dir R_B kilidini bekliyor
+[    1.1022] BLOKE      C1, 1090 ms'dir R_B kilidini bekliyor
+[    1.1022] BLOKE      C2, 1090 ms'dir R_A kilidini bekliyor
+[    1.1022] BLOKE      C5, 1081 ms'dir R_B kilidini bekliyor
+[   60.1077] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[   60.1078] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[   60.1083] KILIT      İş parçacığı C3 uyandı, R_A kilidini yeniden aldı
+[   60.1083] KILIT      İş parçacığı C3, R_B kilidini aldı
+[   60.1083] AKTARIM    C3, #1 (değer=28) öğesini A -> B taşıdı
+[   60.1083] KILIT      İş parçacığı C3, R_B kilidini bıraktı
+[   60.1083] KILIT      İş parçacığı C3, R_A kilidini bıraktı
+[   60.1084] KILIT      İş parçacığı C4 uyandı, R_A kilidini yeniden aldı
+[   60.1084] KILIT      İş parçacığı C4, R_A kilidini bıraktı
+[   60.1084] OZET       ================ SONUÇ: deney3_kurtarmasiz ================
+[   60.1085] OZET       iş parç. | işlem  | kilit bek.(ms) | veri bek.(ms) | yer bek.(ms) | bloke %
+[   60.1085] OZET       P1       |      1 |        60087.2 |           0.0 |          0.0 |  100.0
+[   60.1085] OZET       P2       |      0 |        60097.1 |           0.0 |          0.0 |  100.0
+[   60.1085] OZET       P3       |      1 |        60087.1 |           0.0 |          0.0 |  100.0
+[   60.1085] OZET       P4       |      1 |        60087.0 |           0.0 |          0.0 |  100.0
+[   60.1085] OZET       C1       |      0 |        60096.0 |          10.2 |          0.0 |  100.0
+[   60.1085] OZET       C2       |      0 |        60096.1 |          10.3 |          0.0 |  100.0
+[   60.1085] OZET       C3       |      2 |            0.0 |       60107.9 |          0.0 |  100.0
+[   60.1085] OZET       C4       |      0 |            0.0 |       60108.0 |          0.0 |  100.0
+[   60.1085] OZET       C5       |      1 |        60087.0 |          10.2 |          0.0 |  100.0
+[   60.1085] OZET       tampon A[5]: ekleme=1 çıkarma=1 kalan=0 ort.doluluk=1.00 ort.öğe bekleme=60097.83 ms çekişme=%42.86 (3/7)
+[   60.1085] OZET       tampon B[5]: ekleme=3 çıkarma=1 kalan=2 ort.doluluk=1.00 ort.öğe bekleme=0.04 ms çekişme=%44.44 (4/9)
+[   60.1085] OZET       süre=60.10 sn üretilen=3 tüketilen=1 aktarılan=1
+[   60.1085] OZET       Verim (throughput)        : 0.02 öğe/sn
+[   60.1085] OZET       Ortalama bekleme süresi   : 90147.320 ms/işlem
+[   60.1085] OZET       Bloke olma oranı          : %100.0 (üretici %100.0, tüketici %100.0, aktarıcı %100.0)
+[   60.1085] OZET       CPU kullanımı             : %0.62 (tek çekirdeğe göre)
+[   60.1085] OZET       Kilitlenme                : 1 adet, 1.00 /dk, kurtarma=0, ort. tespit gecikmesi=88.9 ms
+[   60.1085] DOGRULAMA  3 üretilen = 1 tüketilen + 2 tamponda + 0 elde kalan; kimlik toplamları eşit; dışlama ihlali=0 -> BAŞARILI
+
+### ÖNEMLİ OLAYLAR VE SONUÇ (ekran çıktısı)
+[    0.0002] AYAR       süre=60 sn, kilit=zit, tut=1 ms, kurtarma=kapalı, izleme=100 ms
+[    0.0002] AYAR       tampon A[5]
+[    0.0002] AYAR       tampon B[5]
+[    0.0002] AYAR       P1   üretici  (üretim) -> A  10 ms
+[    0.0002] AYAR       P2   üretici  (üretim) -> A  10 ms
+[    0.0002] AYAR       P3   üretici  (üretim) -> B  10 ms
+[    0.0002] AYAR       P4   üretici  (üretim) -> B  10 ms
+[    0.0002] AYAR       C1   aktarıcı A -> B  10 ms
+[    0.0002] AYAR       C2   aktarıcı B -> A  10 ms
+[    0.0002] AYAR       C3   aktarıcı A -> B  10 ms
+[    0.0002] AYAR       C4   tüketici A -> (tüketim)  10 ms
+[    0.0002] AYAR       C5   tüketici B -> (tüketim)  10 ms
+[    0.1006] KILITLENME *** KİLİTLENME #1 TESPİT EDİLDİ: 9 iş parçacığı bloke ***
+[    0.1006] KILITLENME   döngüsel bekleme: C1 --(R_B kilidini bekliyor)--> C2
+[    0.1006] KILITLENME   döngüsel bekleme: C2 --(R_A kilidini bekliyor)--> C1
+[    0.1006] KILITLENME   kaynak R_A: sahibi=C1, bekleyenler={P1,P2,C2,C3,C4}, doluluk=1/5
+[    0.1006] KILITLENME   kaynak R_B: sahibi=C2, bekleyenler={P3,P4,C1,C5}, doluluk=1/5
+[    1.0020] BLOKE      C3, 1001 ms'dir A tamponunda veri bekliyor
+[    1.0020] BLOKE      C4, 1001 ms'dir A tamponunda veri bekliyor
+[    1.1022] BLOKE      P1, 1081 ms'dir R_A kilidini bekliyor
+[    1.1022] BLOKE      P2, 1091 ms'dir R_A kilidini bekliyor
+[    1.1022] BLOKE      P3, 1081 ms'dir R_B kilidini bekliyor
+[    1.1022] BLOKE      P4, 1081 ms'dir R_B kilidini bekliyor
+[    1.1022] BLOKE      C1, 1090 ms'dir R_B kilidini bekliyor
+[    1.1022] BLOKE      C2, 1090 ms'dir R_A kilidini bekliyor
+[    1.1022] BLOKE      C5, 1081 ms'dir R_B kilidini bekliyor
+[   60.1084] OZET       ================ SONUÇ: deney3_kurtarmasiz ================
+[   60.1085] OZET       iş parç. | işlem  | kilit bek.(ms) | veri bek.(ms) | yer bek.(ms) | bloke %
+[   60.1085] OZET       P1       |      1 |        60087.2 |           0.0 |          0.0 |  100.0
+[   60.1085] OZET       P2       |      0 |        60097.1 |           0.0 |          0.0 |  100.0
+[   60.1085] OZET       P3       |      1 |        60087.1 |           0.0 |          0.0 |  100.0
+[   60.1085] OZET       P4       |      1 |        60087.0 |           0.0 |          0.0 |  100.0
+[   60.1085] OZET       C1       |      0 |        60096.0 |          10.2 |          0.0 |  100.0
+[   60.1085] OZET       C2       |      0 |        60096.1 |          10.3 |          0.0 |  100.0
+[   60.1085] OZET       C3       |      2 |            0.0 |       60107.9 |          0.0 |  100.0
+[   60.1085] OZET       C4       |      0 |            0.0 |       60108.0 |          0.0 |  100.0
+[   60.1085] OZET       C5       |      1 |        60087.0 |          10.2 |          0.0 |  100.0
+[   60.1085] OZET       tampon A[5]: ekleme=1 çıkarma=1 kalan=0 ort.doluluk=1.00 ort.öğe bekleme=60097.83 ms çekişme=%42.86 (3/7)
+[   60.1085] OZET       tampon B[5]: ekleme=3 çıkarma=1 kalan=2 ort.doluluk=1.00 ort.öğe bekleme=0.04 ms çekişme=%44.44 (4/9)
+[   60.1085] OZET       süre=60.10 sn üretilen=3 tüketilen=1 aktarılan=1
+[   60.1085] OZET       Verim (throughput)        : 0.02 öğe/sn
+[   60.1085] OZET       Ortalama bekleme süresi   : 90147.320 ms/işlem
+[   60.1085] OZET       Bloke olma oranı          : %100.0 (üretici %100.0, tüketici %100.0, aktarıcı %100.0)
+[   60.1085] OZET       CPU kullanımı             : %0.62 (tek çekirdeğe göre)
+[   60.1085] OZET       Kilitlenme                : 1 adet, 1.00 /dk, kurtarma=0, ort. tespit gecikmesi=88.9 ms
+[   60.1085] DOGRULAMA  3 üretilen = 1 tüketilen + 2 tamponda + 0 elde kalan; kimlik toplamları eşit; dışlama ihlali=0 -> BAŞARILI

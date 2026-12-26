@@ -1,0 +1,330 @@
+$ ./bin/uretici_tuketici -s -l logs/ornek.log config/ornek.conf
+### AYRINTILI LOG: ilk 300 satır (tamamı çalıştırınca logs/ altında oluşur)
+[    0.0000] AYAR       süre=20 sn, kilit=guvenli, tut=1 ms, kurtarma=kapalı, izleme=100 ms
+[    0.0000] AYAR       tampon A[22]
+[    0.0000] AYAR       tampon B[12]
+[    0.0000] AYAR       P1   üretici  (üretim) -> A  2 ms
+[    0.0000] AYAR       P2   üretici  (üretim) -> A  3 ms
+[    0.0000] AYAR       P3   üretici  (üretim) -> B  2 ms
+[    0.0000] AYAR       C1   tüketici A -> (tüketim)  2 ms
+[    0.0000] AYAR       C2   tüketici B -> (tüketim)  3 ms
+[    0.0000] AYAR       C3   aktarıcı B -> A  10 ms
+[    0.0002] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0002] BEKLEME    C1, A tamponu boş olduğu için bekliyor (R_A bırakıldı)
+[    0.0002] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0002] BEKLEME    C2, B tamponu boş olduğu için bekliyor (R_B bırakıldı)
+[    0.0002] KILIT      İş parçacığı C3, R_B kilidini aldı
+[    0.0002] BEKLEME    C3, B tamponu boş olduğu için bekliyor (R_B bırakıldı)
+[    0.0022] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0022] URETIM     P1, #1 (değer=411) öğesini A tamponuna ekledi [1/22]
+[    0.0022] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0022] KILIT      İş parçacığı C1 uyandı, R_A kilidini yeniden aldı
+[    0.0022] TUKETIM    C1, #1 (değer=411) öğesini A tamponundan aldı [0/22]
+[    0.0022] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0022] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0023] URETIM     P3, #2 (değer=171) öğesini B tamponuna ekledi [1/12]
+[    0.0023] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0023] KILIT      İş parçacığı C2 uyandı, R_B kilidini yeniden aldı
+[    0.0023] TUKETIM    C2, #2 (değer=171) öğesini B tamponundan aldı [0/12]
+[    0.0023] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0032] KILIT      İş parçacığı P2, R_A kilidini aldı
+[    0.0032] URETIM     P2, #3 (değer=646) öğesini A tamponuna ekledi [1/22]
+[    0.0032] KILIT      İş parçacığı P2, R_A kilidini bıraktı
+[    0.0043] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0044] URETIM     P1, #4 (değer=841) öğesini A tamponuna ekledi [2/22]
+[    0.0044] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0044] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0044] TUKETIM    C1, #3 (değer=646) öğesini A tamponundan aldı [1/22]
+[    0.0044] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0044] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0044] URETIM     P3, #5 (değer=874) öğesini B tamponuna ekledi [1/12]
+[    0.0044] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0044] KILIT      İş parçacığı C3 uyandı, R_B kilidini yeniden aldı
+[    0.0044] TUKETIM    C3, #5 (değer=874) öğesini B tamponundan aldı [0/12]
+[    0.0044] KILIT      İş parçacığı C3, R_B kilidini bıraktı
+[    0.0055] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0055] BEKLEME    C2, B tamponu boş olduğu için bekliyor (R_B bırakıldı)
+[    0.0063] KILIT      İş parçacığı P2, R_A kilidini aldı
+[    0.0063] URETIM     P2, #6 (değer=18) öğesini A tamponuna ekledi [2/22]
+[    0.0063] KILIT      İş parçacığı P2, R_A kilidini bıraktı
+[    0.0064] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0064] TUKETIM    C1, #4 (değer=841) öğesini A tamponundan aldı [1/22]
+[    0.0064] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0064] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0064] URETIM     P1, #7 (değer=348) öğesini A tamponuna ekledi [2/22]
+[    0.0064] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0065] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0065] URETIM     P3, #8 (değer=670) öğesini B tamponuna ekledi [1/12]
+[    0.0065] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0065] KILIT      İş parçacığı C2 uyandı, R_B kilidini yeniden aldı
+[    0.0065] TUKETIM    C2, #8 (değer=670) öğesini B tamponundan aldı [0/12]
+[    0.0065] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0086] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0086] TUKETIM    C1, #6 (değer=18) öğesini A tamponundan aldı [1/22]
+[    0.0086] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0086] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0086] URETIM     P1, #9 (değer=314) öğesini A tamponuna ekledi [2/22]
+[    0.0086] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0086] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0086] URETIM     P3, #10 (değer=263) öğesini B tamponuna ekledi [1/12]
+[    0.0086] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0094] KILIT      İş parçacığı P2, R_A kilidini aldı
+[    0.0094] URETIM     P2, #11 (değer=180) öğesini A tamponuna ekledi [3/22]
+[    0.0094] KILIT      İş parçacığı P2, R_A kilidini bıraktı
+[    0.0097] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0097] TUKETIM    C2, #10 (değer=263) öğesini B tamponundan aldı [0/12]
+[    0.0097] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0107] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0107] TUKETIM    C1, #7 (değer=348) öğesini A tamponundan aldı [2/22]
+[    0.0107] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0107] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0107] URETIM     P3, #12 (değer=585) öğesini B tamponuna ekledi [1/12]
+[    0.0107] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0107] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0107] URETIM     P1, #13 (değer=129) öğesini A tamponuna ekledi [3/22]
+[    0.0107] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0125] KILIT      İş parçacığı P2, R_A kilidini aldı
+[    0.0125] URETIM     P2, #14 (değer=597) öğesini A tamponuna ekledi [4/22]
+[    0.0125] KILIT      İş parçacığı P2, R_A kilidini bıraktı
+[    0.0127] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0127] TUKETIM    C1, #9 (değer=314) öğesini A tamponundan aldı [3/22]
+[    0.0127] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0127] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0128] TUKETIM    C2, #12 (değer=585) öğesini B tamponundan aldı [0/12]
+[    0.0128] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0128] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0128] URETIM     P3, #15 (değer=640) öğesini B tamponuna ekledi [1/12]
+[    0.0128] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0128] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0128] URETIM     P1, #16 (değer=960) öğesini A tamponuna ekledi [4/22]
+[    0.0128] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0145] KILIT      İş parçacığı C3, R_A kilidini aldı
+[    0.0145] AKTARIM    C3, #5 (değer=874) öğesini A tamponuna ekledi [5/22]
+[    0.0145] KILIT      İş parçacığı C3, R_A kilidini bıraktı
+[    0.0145] KILIT      İş parçacığı C3, R_B kilidini aldı
+[    0.0145] TUKETIM    C3, #15 (değer=640) öğesini B tamponundan aldı [0/12]
+[    0.0145] KILIT      İş parçacığı C3, R_B kilidini bıraktı
+[    0.0148] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0148] TUKETIM    C1, #11 (değer=180) öğesini A tamponundan aldı [4/22]
+[    0.0148] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0150] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0150] URETIM     P1, #17 (değer=980) öğesini A tamponuna ekledi [5/22]
+[    0.0150] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0150] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0150] URETIM     P3, #18 (değer=111) öğesini B tamponuna ekledi [1/12]
+[    0.0150] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0156] KILIT      İş parçacığı P2, R_A kilidini aldı
+[    0.0157] URETIM     P2, #19 (değer=680) öğesini A tamponuna ekledi [6/22]
+[    0.0157] KILIT      İş parçacığı P2, R_A kilidini bıraktı
+[    0.0158] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0158] TUKETIM    C2, #18 (değer=111) öğesini B tamponundan aldı [0/12]
+[    0.0158] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0169] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0169] TUKETIM    C1, #13 (değer=129) öğesini A tamponundan aldı [5/22]
+[    0.0169] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0171] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0171] URETIM     P1, #20 (değer=26) öğesini A tamponuna ekledi [6/22]
+[    0.0171] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0172] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0172] URETIM     P3, #21 (değer=102) öğesini B tamponuna ekledi [1/12]
+[    0.0172] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0188] KILIT      İş parçacığı P2, R_A kilidini aldı
+[    0.0188] URETIM     P2, #22 (değer=523) öğesini A tamponuna ekledi [7/22]
+[    0.0188] KILIT      İş parçacığı P2, R_A kilidini bıraktı
+[    0.0190] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0190] TUKETIM    C2, #21 (değer=102) öğesini B tamponundan aldı [0/12]
+[    0.0190] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0190] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0190] TUKETIM    C1, #14 (değer=597) öğesini A tamponundan aldı [6/22]
+[    0.0190] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0192] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0192] URETIM     P1, #23 (değer=806) öğesini A tamponuna ekledi [7/22]
+[    0.0192] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0193] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0193] URETIM     P3, #24 (değer=742) öğesini B tamponuna ekledi [1/12]
+[    0.0193] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0211] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0211] TUKETIM    C1, #16 (değer=960) öğesini A tamponundan aldı [6/22]
+[    0.0211] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0213] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0213] URETIM     P1, #25 (değer=386) öğesini A tamponuna ekledi [7/22]
+[    0.0213] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0213] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0213] URETIM     P3, #26 (değer=973) öğesini B tamponuna ekledi [2/12]
+[    0.0213] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0218] KILIT      İş parçacığı P2, R_A kilidini aldı
+[    0.0218] URETIM     P2, #27 (değer=698) öğesini A tamponuna ekledi [8/22]
+[    0.0218] KILIT      İş parçacığı P2, R_A kilidini bıraktı
+[    0.0221] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0221] TUKETIM    C2, #24 (değer=742) öğesini B tamponundan aldı [1/12]
+[    0.0221] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0232] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0232] TUKETIM    C1, #5 (değer=874) öğesini A tamponundan aldı [7/22]
+[    0.0232] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0234] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0234] URETIM     P1, #28 (değer=962) öğesini A tamponuna ekledi [8/22]
+[    0.0234] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0234] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0234] URETIM     P3, #29 (değer=724) öğesini B tamponuna ekledi [2/12]
+[    0.0234] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0246] KILIT      İş parçacığı C3, R_A kilidini aldı
+[    0.0246] AKTARIM    C3, #15 (değer=640) öğesini A tamponuna ekledi [9/22]
+[    0.0246] KILIT      İş parçacığı C3, R_A kilidini bıraktı
+[    0.0246] KILIT      İş parçacığı C3, R_B kilidini aldı
+[    0.0246] TUKETIM    C3, #26 (değer=973) öğesini B tamponundan aldı [1/12]
+[    0.0246] KILIT      İş parçacığı C3, R_B kilidini bıraktı
+[    0.0249] KILIT      İş parçacığı P2, R_A kilidini aldı
+[    0.0249] URETIM     P2, #30 (değer=236) öğesini A tamponuna ekledi [10/22]
+[    0.0249] KILIT      İş parçacığı P2, R_A kilidini bıraktı
+[    0.0252] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0252] TUKETIM    C2, #29 (değer=724) öğesini B tamponundan aldı [0/12]
+[    0.0252] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0253] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0253] TUKETIM    C1, #17 (değer=980) öğesini A tamponundan aldı [9/22]
+[    0.0253] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0255] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0255] URETIM     P1, #31 (değer=282) öğesini A tamponuna ekledi [10/22]
+[    0.0255] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0256] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0256] URETIM     P3, #32 (değer=612) öğesini B tamponuna ekledi [1/12]
+[    0.0256] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0274] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0274] TUKETIM    C1, #19 (değer=680) öğesini A tamponundan aldı [9/22]
+[    0.0274] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0276] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0276] URETIM     P1, #33 (değer=445) öğesini A tamponuna ekledi [10/22]
+[    0.0276] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0277] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0277] URETIM     P3, #34 (değer=387) öğesini B tamponuna ekledi [2/12]
+[    0.0277] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0280] KILIT      İş parçacığı P2, R_A kilidini aldı
+[    0.0280] URETIM     P2, #35 (değer=139) öğesini A tamponuna ekledi [11/22]
+[    0.0280] KILIT      İş parçacığı P2, R_A kilidini bıraktı
+[    0.0283] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0283] TUKETIM    C2, #32 (değer=612) öğesini B tamponundan aldı [1/12]
+[    0.0283] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0295] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0295] TUKETIM    C1, #20 (değer=26) öğesini A tamponundan aldı [10/22]
+[    0.0295] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0298] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0298] URETIM     P1, #36 (değer=356) öğesini A tamponuna ekledi [11/22]
+[    0.0298] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0298] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0298] URETIM     P3, #37 (değer=455) öğesini B tamponuna ekledi [2/12]
+[    0.0298] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0311] KILIT      İş parçacığı P2, R_A kilidini aldı
+[    0.0311] URETIM     P2, #38 (değer=745) öğesini A tamponuna ekledi [12/22]
+[    0.0311] KILIT      İş parçacığı P2, R_A kilidini bıraktı
+[    0.0315] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0315] TUKETIM    C2, #34 (değer=387) öğesini B tamponundan aldı [1/12]
+[    0.0315] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0316] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0316] TUKETIM    C1, #22 (değer=523) öğesini A tamponundan aldı [11/22]
+[    0.0316] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0318] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0318] URETIM     P1, #39 (değer=841) öğesini A tamponuna ekledi [12/22]
+[    0.0318] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0319] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0319] URETIM     P3, #40 (değer=413) öğesini B tamponuna ekledi [2/12]
+[    0.0319] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0337] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0337] TUKETIM    C1, #23 (değer=806) öğesini A tamponundan aldı [11/22]
+[    0.0337] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0340] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0340] URETIM     P3, #41 (değer=68) öğesini B tamponuna ekledi [3/12]
+[    0.0340] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0340] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0340] URETIM     P1, #42 (değer=848) öğesini A tamponuna ekledi [12/22]
+[    0.0340] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0342] KILIT      İş parçacığı P2, R_A kilidini aldı
+[    0.0342] URETIM     P2, #43 (değer=641) öğesini A tamponuna ekledi [13/22]
+[    0.0342] KILIT      İş parçacığı P2, R_A kilidini bıraktı
+[    0.0346] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0346] TUKETIM    C2, #37 (değer=455) öğesini B tamponundan aldı [2/12]
+[    0.0346] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0347] KILIT      İş parçacığı C3, R_A kilidini aldı
+[    0.0347] AKTARIM    C3, #26 (değer=973) öğesini A tamponuna ekledi [14/22]
+[    0.0347] KILIT      İş parçacığı C3, R_A kilidini bıraktı
+[    0.0347] KILIT      İş parçacığı C3, R_B kilidini aldı
+[    0.0347] TUKETIM    C3, #40 (değer=413) öğesini B tamponundan aldı [1/12]
+[    0.0347] KILIT      İş parçacığı C3, R_B kilidini bıraktı
+[    0.0358] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0358] TUKETIM    C1, #25 (değer=386) öğesini A tamponundan aldı [13/22]
+[    0.0358] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0361] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0361] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0361] URETIM     P1, #44 (değer=218) öğesini A tamponuna ekledi [14/22]
+[    0.0361] URETIM     P3, #45 (değer=780) öğesini B tamponuna ekledi [2/12]
+[    0.0361] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0361] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0373] KILIT      İş parçacığı P2, R_A kilidini aldı
+[    0.0373] URETIM     P2, #46 (değer=246) öğesini A tamponuna ekledi [15/22]
+[    0.0373] KILIT      İş parçacığı P2, R_A kilidini bıraktı
+[    0.0377] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0377] TUKETIM    C2, #41 (değer=68) öğesini B tamponundan aldı [1/12]
+[    0.0377] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0378] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0378] TUKETIM    C1, #27 (değer=698) öğesini A tamponundan aldı [14/22]
+[    0.0378] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0382] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0382] URETIM     P1, #47 (değer=591) öğesini A tamponuna ekledi [15/22]
+[    0.0382] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0382] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0382] URETIM     P3, #48 (değer=615) öğesini B tamponuna ekledi [2/12]
+[    0.0382] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0399] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0399] TUKETIM    C1, #28 (değer=962) öğesini A tamponundan aldı [14/22]
+[    0.0399] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0402] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0403] URETIM     P1, #49 (değer=488) öğesini A tamponuna ekledi [15/22]
+[    0.0403] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0403] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0403] URETIM     P3, #50 (değer=777) öğesini B tamponuna ekledi [3/12]
+[    0.0403] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0404] KILIT      İş parçacığı P2, R_A kilidini aldı
+[    0.0404] URETIM     P2, #51 (değer=386) öğesini A tamponuna ekledi [16/22]
+[    0.0404] KILIT      İş parçacığı P2, R_A kilidini bıraktı
+[    0.0408] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0408] TUKETIM    C2, #45 (değer=780) öğesini B tamponundan aldı [2/12]
+[    0.0408] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0420] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0420] TUKETIM    C1, #15 (değer=640) öğesini A tamponundan aldı [15/22]
+[    0.0420] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0423] KILIT      İş parçacığı P3, R_B kilidini aldı
+[    0.0423] URETIM     P3, #52 (değer=878) öğesini B tamponuna ekledi [3/12]
+[    0.0423] KILIT      İş parçacığı P3, R_B kilidini bıraktı
+[    0.0423] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0423] URETIM     P1, #53 (değer=978) öğesini A tamponuna ekledi [16/22]
+[    0.0423] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0435] KILIT      İş parçacığı P2, R_A kilidini aldı
+[    0.0435] URETIM     P2, #54 (değer=990) öğesini A tamponuna ekledi [17/22]
+[    0.0435] KILIT      İş parçacığı P2, R_A kilidini bıraktı
+[    0.0438] KILIT      İş parçacığı C2, R_B kilidini aldı
+
+### ÖNEMLİ OLAYLAR VE SONUÇ (ekran çıktısı)
+[    0.0000] AYAR       süre=20 sn, kilit=guvenli, tut=1 ms, kurtarma=kapalı, izleme=100 ms
+[    0.0000] AYAR       tampon A[22]
+[    0.0000] AYAR       tampon B[12]
+[    0.0000] AYAR       P1   üretici  (üretim) -> A  2 ms
+[    0.0000] AYAR       P2   üretici  (üretim) -> A  3 ms
+[    0.0000] AYAR       P3   üretici  (üretim) -> B  2 ms
+[    0.0000] AYAR       C1   tüketici A -> (tüketim)  2 ms
+[    0.0000] AYAR       C2   tüketici B -> (tüketim)  3 ms
+[    0.0000] AYAR       C3   aktarıcı B -> A  10 ms
+[   20.0427] OZET       ================ SONUÇ: ornek ================
+[   20.0427] OZET       iş parç. | işlem  | kilit bek.(ms) | veri bek.(ms) | yer bek.(ms) | bloke %
+[   20.0427] OZET       P1       |   4731 |           25.8 |           0.0 |       9881.0 |   49.5
+[   20.0427] OZET       P2       |   3206 |            0.0 |           0.0 |      10040.7 |   50.1
+[   20.0427] OZET       P3       |   7877 |            0.6 |           0.0 |       3325.5 |   16.6
+[   20.0427] OZET       C1       |   9376 |            2.0 |           2.0 |          0.0 |    0.0
+[   20.0427] OZET       C2       |   6403 |            0.5 |           3.1 |          0.0 |    0.0
+[   20.0427] OZET       C3       |   2923 |            0.6 |           4.2 |       5223.2 |   26.1
+[   20.0427] OZET       tampon A[22]: ekleme=9398 çıkarma=9376 kalan=22 ort.doluluk=21.94 ort.öğe bekleme=46.80 ms çekişme=%5.36 (1006/18777)
+[   20.0427] OZET       tampon B[12]: ekleme=7877 çıkarma=7865 kalan=12 ort.doluluk=11.75 ort.öğe bekleme=29.90 ms çekişme=%0.37 (58/15742)
+[   20.0427] OZET       süre=20.02 sn üretilen=15814 tüketilen=15779 aktarılan=1461
+[   20.0427] OZET       Verim (throughput)        : 788.06 öğe/sn
+[   20.0427] OZET       Ortalama bekleme süresi   : 0.826 ms/işlem
+[   20.0427] OZET       Bloke olma oranı          : %23.7 (üretici %38.7, tüketici %0.0, aktarıcı %26.1)
+[   20.0427] OZET       CPU kullanımı             : %5.09 (tek çekirdeğe göre)
+[   20.0427] OZET       Kilitlenme                : 0 adet, 0.00 /dk, kurtarma=0, ort. tespit gecikmesi=0.0 ms
+[   20.0428] DOGRULAMA  15814 üretilen = 15779 tüketilen + 34 tamponda + 1 elde kalan; kimlik toplamları eşit; dışlama ihlali=0 -> BAŞARILI

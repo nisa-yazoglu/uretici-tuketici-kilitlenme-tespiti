@@ -1,0 +1,166 @@
+$ ./bin/uretici_tuketici -s -l logs/tampon_kilitlenmesi.log config/tampon_kilitlenmesi.conf
+### AYRINTILI LOG: ilk 300 satır (tamamı çalıştırınca logs/ altında oluşur)
+[    0.0000] AYAR       süre=5 sn, kilit=guvenli, tut=1 ms, kurtarma=kapalı, izleme=100 ms
+[    0.0000] AYAR       tampon A[2]
+[    0.0000] AYAR       tampon B[2]
+[    0.0000] AYAR       P1   üretici  (üretim) -> A  10 ms
+[    0.0000] AYAR       C1   aktarıcı A -> B  10 ms
+[    0.0000] AYAR       C2   aktarıcı B -> A  10 ms
+[    0.0002] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0002] BEKLEME    C1, A tamponu boş olduğu için bekliyor (R_A bırakıldı)
+[    0.0002] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0002] BEKLEME    C2, B tamponu boş olduğu için bekliyor (R_B bırakıldı)
+[    0.0103] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0103] URETIM     P1, #1 (değer=117) öğesini A tamponuna ekledi [1/2]
+[    0.0103] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0104] KILIT      İş parçacığı C1 uyandı, R_A kilidini yeniden aldı
+[    0.0104] TUKETIM    C1, #1 (değer=117) öğesini A tamponundan aldı [0/2]
+[    0.0104] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0204] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0204] URETIM     P1, #2 (değer=151) öğesini A tamponuna ekledi [1/2]
+[    0.0204] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0205] KILIT      İş parçacığı C1, R_B kilidini aldı
+[    0.0205] AKTARIM    C1, #1 (değer=117) öğesini B tamponuna ekledi [1/2]
+[    0.0205] KILIT      İş parçacığı C1, R_B kilidini bıraktı
+[    0.0205] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0205] TUKETIM    C1, #2 (değer=151) öğesini A tamponundan aldı [0/2]
+[    0.0205] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0205] KILIT      İş parçacığı C2 uyandı, R_B kilidini yeniden aldı
+[    0.0205] TUKETIM    C2, #1 (değer=117) öğesini B tamponundan aldı [0/2]
+[    0.0205] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0306] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0306] URETIM     P1, #3 (değer=605) öğesini A tamponuna ekledi [1/2]
+[    0.0306] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0307] KILIT      İş parçacığı C2, R_A kilidini aldı
+[    0.0307] KILIT      İş parçacığı C1, R_B kilidini aldı
+[    0.0307] AKTARIM    C2, #1 (değer=117) öğesini A tamponuna ekledi [2/2]
+[    0.0307] AKTARIM    C1, #2 (değer=151) öğesini B tamponuna ekledi [1/2]
+[    0.0307] KILIT      İş parçacığı C2, R_A kilidini bıraktı
+[    0.0307] KILIT      İş parçacığı C1, R_B kilidini bıraktı
+[    0.0307] KILIT      İş parçacığı C2, R_B kilidini bekliyor
+[    0.0307] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0307] TUKETIM    C2, #2 (değer=151) öğesini B tamponundan aldı [0/2]
+[    0.0307] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0307] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0307] TUKETIM    C1, #3 (değer=605) öğesini A tamponundan aldı [1/2]
+[    0.0307] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0407] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0408] URETIM     P1, #4 (değer=457) öğesini A tamponuna ekledi [2/2]
+[    0.0408] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0408] KILIT      İş parçacığı C1, R_B kilidini aldı
+[    0.0408] KILIT      İş parçacığı C2, R_A kilidini aldı
+[    0.0408] AKTARIM    C1, #3 (değer=605) öğesini B tamponuna ekledi [1/2]
+[    0.0408] KILIT      İş parçacığı C1, R_B kilidini bıraktı
+[    0.0408] BEKLEME    C2, A tamponu dolu olduğu için bekliyor (R_A bırakıldı)
+[    0.0408] KILIT      İş parçacığı C1, R_A kilidini bekliyor
+[    0.0408] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0408] TUKETIM    C1, #1 (değer=117) öğesini A tamponundan aldı [1/2]
+[    0.0409] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0409] KILIT      İş parçacığı C2 uyandı, R_A kilidini yeniden aldı
+[    0.0409] AKTARIM    C2, #2 (değer=151) öğesini A tamponuna ekledi [2/2]
+[    0.0409] KILIT      İş parçacığı C2, R_A kilidini bıraktı
+[    0.0409] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0409] TUKETIM    C2, #3 (değer=605) öğesini B tamponundan aldı [0/2]
+[    0.0409] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0509] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0509] BEKLEME    P1, A tamponu dolu olduğu için bekliyor (R_A bırakıldı)
+[    0.0510] KILIT      İş parçacığı C1, R_B kilidini aldı
+[    0.0510] AKTARIM    C1, #1 (değer=117) öğesini B tamponuna ekledi [1/2]
+[    0.0510] KILIT      İş parçacığı C1, R_B kilidini bıraktı
+[    0.0510] KILIT      İş parçacığı C1, R_A kilidini bekliyor
+[    0.0510] KILIT      İş parçacığı C2, R_A kilidini aldı
+[    0.0510] BEKLEME    C2, A tamponu dolu olduğu için bekliyor (R_A bırakıldı)
+[    0.0510] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0510] TUKETIM    C1, #4 (değer=457) öğesini A tamponundan aldı [1/2]
+[    0.0510] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0511] KILIT      İş parçacığı P1 uyandı, R_A kilidini yeniden aldı
+[    0.0511] URETIM     P1, #5 (değer=450) öğesini A tamponuna ekledi [2/2]
+[    0.0511] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0612] KILIT      İş parçacığı C1, R_B kilidini aldı
+[    0.0612] AKTARIM    C1, #4 (değer=457) öğesini B tamponuna ekledi [2/2]
+[    0.0612] KILIT      İş parçacığı C1, R_B kilidini bıraktı
+[    0.0612] KILIT      İş parçacığı C1, R_A kilidini bekliyor
+[    0.0612] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0612] BEKLEME    P1, A tamponu dolu olduğu için bekliyor (R_A bırakıldı)
+[    0.0612] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0612] TUKETIM    C1, #2 (değer=151) öğesini A tamponundan aldı [1/2]
+[    0.0612] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0612] KILIT      İş parçacığı C2 uyandı, R_A kilidini yeniden aldı
+[    0.0612] AKTARIM    C2, #3 (değer=605) öğesini A tamponuna ekledi [2/2]
+[    0.0612] KILIT      İş parçacığı C2, R_A kilidini bıraktı
+[    0.0612] KILIT      İş parçacığı C2, R_B kilidini aldı
+[    0.0612] TUKETIM    C2, #1 (değer=117) öğesini B tamponundan aldı [1/2]
+[    0.0612] KILIT      İş parçacığı C2, R_B kilidini bıraktı
+[    0.0713] KILIT      İş parçacığı C1, R_B kilidini aldı
+[    0.0713] KILIT      İş parçacığı C2, R_A kilidini aldı
+[    0.0714] BEKLEME    C2, A tamponu dolu olduğu için bekliyor (R_A bırakıldı)
+[    0.0714] AKTARIM    C1, #2 (değer=151) öğesini B tamponuna ekledi [2/2]
+[    0.0714] KILIT      İş parçacığı C1, R_B kilidini bıraktı
+[    0.0714] KILIT      İş parçacığı C1, R_A kilidini aldı
+[    0.0714] TUKETIM    C1, #5 (değer=450) öğesini A tamponundan aldı [1/2]
+[    0.0714] KILIT      İş parçacığı C1, R_A kilidini bıraktı
+[    0.0714] KILIT      İş parçacığı P1 uyandı, R_A kilidini yeniden aldı
+[    0.0714] URETIM     P1, #6 (değer=946) öğesini A tamponuna ekledi [2/2]
+[    0.0714] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    0.0816] KILIT      İş parçacığı C1, R_B kilidini aldı
+[    0.0816] KILIT      İş parçacığı P1, R_A kilidini aldı
+[    0.0816] BEKLEME    P1, A tamponu dolu olduğu için bekliyor (R_A bırakıldı)
+[    0.0816] BEKLEME    C1, B tamponu dolu olduğu için bekliyor (R_B bırakıldı)
+[    0.1003] KILITLENME *** KİLİTLENME #1 TESPİT EDİLDİ: 3 iş parçacığı bloke ***
+[    0.1004] KILITLENME   döngüsel bekleme: C1 --(B tamponunda yer bekliyor)--> C2
+[    0.1004] KILITLENME   döngüsel bekleme: C2 --(A tamponunda yer bekliyor)--> C1
+[    0.1004] KILITLENME   kaynak R_A: sahibi=yok, bekleyenler={P1,C2}, doluluk=2/2
+[    0.1004] KILITLENME   kaynak R_B: sahibi=yok, bekleyenler={C1}, doluluk=2/2
+[    1.1020] BLOKE      P1, 1020 ms'dir A tamponunda yer bekliyor
+[    1.1020] BLOKE      C1, 1020 ms'dir B tamponunda yer bekliyor
+[    1.1020] BLOKE      C2, 1030 ms'dir A tamponunda yer bekliyor
+[    5.0182] KILIT      İş parçacığı P1 uyandı, R_A kilidini yeniden aldı
+[    5.0182] KILIT      İş parçacığı P1, R_A kilidini bıraktı
+[    5.0183] KILIT      İş parçacığı C1 uyandı, R_B kilidini yeniden aldı
+[    5.0183] KILIT      İş parçacığı C1, R_B kilidini bıraktı
+[    5.0282] KILIT      İş parçacığı C2 uyandı, R_A kilidini yeniden aldı
+[    5.0282] KILIT      İş parçacığı C2, R_A kilidini bıraktı
+[    5.0283] OZET       ================ SONUÇ: tampon_kilitlenmesi ================
+[    5.0283] OZET       iş parç. | işlem  | kilit bek.(ms) | veri bek.(ms) | yer bek.(ms) | bloke %
+[    5.0283] OZET       P1       |      6 |            0.0 |           0.0 |       4947.0 |   98.8
+[    5.0283] OZET       C1       |     13 |            0.0 |          10.2 |       4936.6 |   98.8
+[    5.0283] OZET       C2       |      7 |            0.0 |          20.3 |       4967.1 |   99.6
+[    5.0283] OZET       tampon A[2]: ekleme=9 çıkarma=7 kalan=2 ort.doluluk=1.00 ort.öğe bekleme=8.76 ms çekişme=%16.67 (3/18)
+[    5.0283] OZET       tampon B[2]: ekleme=6 çıkarma=4 kalan=2 ort.doluluk=0.29 ort.öğe bekleme=2.58 ms çekişme=%9.09 (1/11)
+[    5.0283] OZET       süre=5.01 sn üretilen=6 tüketilen=0 aktarılan=9
+[    5.0283] OZET       Verim (throughput)        : 0.00 öğe/sn
+[    5.0283] OZET       Ortalama bekleme süresi   : 572.359 ms/işlem
+[    5.0283] OZET       Bloke olma oranı          : %99.0 (üretici %98.8, tüketici %0.0, aktarıcı %99.2)
+[    5.0283] OZET       CPU kullanımı             : %0.43 (tek çekirdeğe göre)
+[    5.0283] OZET       Kilitlenme                : 1 adet, 11.98 /dk, kurtarma=0, ort. tespit gecikmesi=18.7 ms
+[    5.0283] DOGRULAMA  6 üretilen = 0 tüketilen + 4 tamponda + 2 elde kalan; kimlik toplamları eşit; dışlama ihlali=0 -> BAŞARILI
+
+### ÖNEMLİ OLAYLAR VE SONUÇ (ekran çıktısı)
+[    0.0000] AYAR       süre=5 sn, kilit=guvenli, tut=1 ms, kurtarma=kapalı, izleme=100 ms
+[    0.0000] AYAR       tampon A[2]
+[    0.0000] AYAR       tampon B[2]
+[    0.0000] AYAR       P1   üretici  (üretim) -> A  10 ms
+[    0.0000] AYAR       C1   aktarıcı A -> B  10 ms
+[    0.0000] AYAR       C2   aktarıcı B -> A  10 ms
+[    0.1003] KILITLENME *** KİLİTLENME #1 TESPİT EDİLDİ: 3 iş parçacığı bloke ***
+[    0.1004] KILITLENME   döngüsel bekleme: C1 --(B tamponunda yer bekliyor)--> C2
+[    0.1004] KILITLENME   döngüsel bekleme: C2 --(A tamponunda yer bekliyor)--> C1
+[    0.1004] KILITLENME   kaynak R_A: sahibi=yok, bekleyenler={P1,C2}, doluluk=2/2
+[    0.1004] KILITLENME   kaynak R_B: sahibi=yok, bekleyenler={C1}, doluluk=2/2
+[    1.1020] BLOKE      P1, 1020 ms'dir A tamponunda yer bekliyor
+[    1.1020] BLOKE      C1, 1020 ms'dir B tamponunda yer bekliyor
+[    1.1020] BLOKE      C2, 1030 ms'dir A tamponunda yer bekliyor
+[    5.0283] OZET       ================ SONUÇ: tampon_kilitlenmesi ================
+[    5.0283] OZET       iş parç. | işlem  | kilit bek.(ms) | veri bek.(ms) | yer bek.(ms) | bloke %
+[    5.0283] OZET       P1       |      6 |            0.0 |           0.0 |       4947.0 |   98.8
+[    5.0283] OZET       C1       |     13 |            0.0 |          10.2 |       4936.6 |   98.8
+[    5.0283] OZET       C2       |      7 |            0.0 |          20.3 |       4967.1 |   99.6
+[    5.0283] OZET       tampon A[2]: ekleme=9 çıkarma=7 kalan=2 ort.doluluk=1.00 ort.öğe bekleme=8.76 ms çekişme=%16.67 (3/18)
+[    5.0283] OZET       tampon B[2]: ekleme=6 çıkarma=4 kalan=2 ort.doluluk=0.29 ort.öğe bekleme=2.58 ms çekişme=%9.09 (1/11)
+[    5.0283] OZET       süre=5.01 sn üretilen=6 tüketilen=0 aktarılan=9
+[    5.0283] OZET       Verim (throughput)        : 0.00 öğe/sn
+[    5.0283] OZET       Ortalama bekleme süresi   : 572.359 ms/işlem
+[    5.0283] OZET       Bloke olma oranı          : %99.0 (üretici %98.8, tüketici %0.0, aktarıcı %99.2)
+[    5.0283] OZET       CPU kullanımı             : %0.43 (tek çekirdeğe göre)
+[    5.0283] OZET       Kilitlenme                : 1 adet, 11.98 /dk, kurtarma=0, ort. tespit gecikmesi=18.7 ms
+[    5.0283] DOGRULAMA  6 üretilen = 0 tüketilen + 4 tamponda + 2 elde kalan; kimlik toplamları eşit; dışlama ihlali=0 -> BAŞARILI
