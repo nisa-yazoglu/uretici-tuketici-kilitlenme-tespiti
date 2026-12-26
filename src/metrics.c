@@ -1,11 +1,3 @@
-/*
- * metrics.c - Tüm iş parçacıkları bittikten sonra metrikleri hesaplar.
- *
- *  Verim           : sistemden çıkan (son tüketicinin aldığı) öğe / saniye
- *  Ort. bekleme    : iş parçacığının bir tampon işlemi başına kilit + koşul bekleme süresi
- *  Bloke süresi    : iş parçacığının toplam bekleme süresi (ve çalışma süresine oranı)
- *  Kilitlenme sık. : tespit edilen kilitlenme / dakika
- */
 #include "metrics.h"
 
 #include <errno.h>
@@ -17,7 +9,6 @@
 static double ms(int64_t ns) { return (double)ns / NS_PER_MS; }
 static double ratio(double a, double b) { return b > 0 ? a / b : 0; }
 
-/* Rol başına toplamlar */
 typedef struct { int n; uint64_t ops; int64_t blocked; } RoleSum;
 
 int metrics_report(const System *sys, const char *label, const char *csv_path, double cpu_s)
@@ -56,7 +47,7 @@ int metrics_report(const System *sys, const char *label, const char *csv_path, d
         balanced &= (b->puts - b->gets) == (uint64_t)count;
         violations += b->violations;
         left += (uint64_t)count;
-        for (int k = 0; k < count; k++) /* tamponda kalan öğeler */
+        for (int k = 0; k < count; k++)
             sum_out += b->items[(b->head + k) % b->capacity].id;
         residence += ms(b->residence_ns); gets += (double)b->gets;
         unsigned long r = atomic_load(&b->lock_requests), c = atomic_load(&b->lock_contentions);
@@ -89,8 +80,6 @@ int metrics_report(const System *sys, const char *label, const char *csv_path, d
     log_event(LOG_ONEMLI, "OZET", "Kilitlenme                : %lu adet, %.2f /dk, kurtarma=%lu, ort. tespit gecikmesi=%.1f ms",
               (unsigned long)sys->deadlocks, per_min, (unsigned long)sys->recoveries, delay);
 
-    /* Doğrulama: her öğe tam olarak bir kez ya tüketildi, ya tamponda, ya da
-     * kapanış anında bir aktarıcının elinde kaldı. */
     bool ok = balanced && violations == 0 && sum_in == sum_out &&
               produced == consumed + left + dropped;
     log_event(LOG_ONEMLI, "DOGRULAMA", "%lu üretilen = %lu tüketilen + %lu tamponda + %lu elde kalan; "

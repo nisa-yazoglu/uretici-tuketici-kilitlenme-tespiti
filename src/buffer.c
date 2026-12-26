@@ -1,14 +1,3 @@
-/*
- * buffer.c - Sınırlı tamponun ve izlenen kilidin gerçekleştirimi.
- *
- * Senkronizasyon kuralları:
- *  1) items/head/count ve istatistikler yalnızca b->mutex tutulurken değişir.
- *  2) Koşul değişkenleri daima "while (koşul sağlanmadı)" döngüsünde beklenir;
- *     böylece sahte uyanmalar (spurious wakeup) zararsızdır.
- *  3) Yardımcı kilitlerin sırası sabittir: tampon -> registry -> log. registry
- *     tutulurken tampon kilidi, log kilidi tutulurken hiçbir kilit istenmez;
- *     bu yüzden yardımcı kilitler bekleme döngüsüne giremez.
- */
 #include "buffer.h"
 
 #include <errno.h>
@@ -19,10 +8,8 @@
 
 #include "common/utils.h"
 
-/* Bekleyenler en geç bu aralıkla kapanış/kurban bayraklarını denetler. */
 #define WAIT_SLICE_MS 20
 
-/* pthread hataları programlama hatasıdır; sessizce sürdürmek güvenli değildir. */
 static void check(int rc, const char *what)
 {
     if (rc != 0) {
@@ -61,9 +48,6 @@ void buffer_destroy(Buffer *b)
 bool buffer_is_full(const Buffer *b)  { return atomic_load(&b->count) == b->capacity; }
 bool buffer_is_empty(const Buffer *b) { return atomic_load(&b->count) == 0; }
 
-/* ---------------------------------------------------------------- kayıt --- */
-
-/* İş parçacığının bekleme durumunu izleyicinin göreceği tabloya yazar. */
 static void set_waiting(Worker *w, State st, const Buffer *b)
 {
     pthread_mutex_lock(&w->sys->registry);
@@ -75,7 +59,6 @@ static void set_waiting(Worker *w, State st, const Buffer *b)
     pthread_mutex_unlock(&w->sys->registry);
 }
 
-/* İş parçacığını "çalışıyor" yapar; owned verilirse kilidin sahibi olarak yazar. */
 static void set_running(Worker *w, Buffer *owned)
 {
     pthread_mutex_lock(&w->sys->registry);
@@ -86,8 +69,6 @@ static void set_running(Worker *w, Buffer *owned)
     pthread_mutex_unlock(&w->sys->registry);
 }
 
-/* Sahiplik kaydı mutex bırakılmadan ÖNCE silinir; böylece tabloda bir sahip
- * görünüyorsa kilit gerçekten o iş parçacığındadır (yanlış alarm oluşmaz). */
 static void clear_owner(Worker *w, Buffer *b)
 {
     pthread_mutex_lock(&w->sys->registry);
@@ -95,14 +76,11 @@ static void clear_owner(Worker *w, Buffer *b)
     pthread_mutex_unlock(&w->sys->registry);
 }
 
-/* ---------------------------------------------------------------- kilit --- */
-
 Result buffer_lock(Buffer *b, Worker *w)
 {
     atomic_fetch_add(&b->lock_requests, 1);
     int rc = pthread_mutex_trylock(&b->mutex);
     if (rc == EBUSY) {
-        /* Kilit başkasında: kaynak çekişmesi. */
         atomic_fetch_add(&b->lock_contentions, 1);
         set_waiting(w, ST_WAIT_LOCK, b);
         int64_t t0 = now_ns();
@@ -138,9 +116,6 @@ void buffer_unlock(Buffer *b, Worker *w)
     check(pthread_mutex_unlock(&b->mutex), "mutex_unlock");
 }
 
-/* ------------------------------------------------------------- bekleme --- */
-
-/* Veri ve yer beklemenin ortak gövdesi. */
 static Result wait_condition(Buffer *b, Worker *w, State st)
 {
     bool (*blocked)(const Buffer *) = (st == ST_WAIT_DATA) ? buffer_is_empty : buffer_is_full;
@@ -154,7 +129,7 @@ static Result wait_condition(Buffer *b, Worker *w, State st)
     log_event(LOG_DETAY, "BEKLEME", "%s, %s tamponu %s olduğu için bekliyor (R_%s bırakıldı)",
               w->name, b->name, st == ST_WAIT_DATA ? "boş" : "dolu", b->name);
     set_waiting(w, st, b);
-    clear_owner(w, b); /* koşul değişkeni beklerken mutex'i bırakır */
+    clear_owner(w, b);
     while (blocked(b)) {
         if (atomic_load(&w->sys->stop)) {
             res = RES_STOP;
@@ -166,7 +141,7 @@ static Result wait_condition(Buffer *b, Worker *w, State st)
         if (rc != ETIMEDOUT)
             check(rc, "cond_timedwait");
     }
-    set_running(w, b); /* mutex yeniden bizde */
+    set_running(w, b);
     log_event(LOG_DETAY, "KILIT", "İş parçacığı %s uyandı, R_%s kilidini yeniden aldı", w->name, b->name);
 
     int64_t waited = now_ns() - t0;
@@ -180,10 +155,6 @@ static Result wait_condition(Buffer *b, Worker *w, State st)
 Result buffer_wait_data(Buffer *b, Worker *w)  { return wait_condition(b, w, ST_WAIT_DATA); }
 Result buffer_wait_space(Buffer *b, Worker *w) { return wait_condition(b, w, ST_WAIT_SPACE); }
 
-/* ------------------------------------------------------ kritik bölge --- */
-
-/* Kritik bölge girişi/çıkışı: karşılıklı dışlamayı çalışma anında sınar ve
- * doluluk istatistiğini günceller. */
 static void critical_enter(Buffer *b)
 {
     if (++b->inside != 1)

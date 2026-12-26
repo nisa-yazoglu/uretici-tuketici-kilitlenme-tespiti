@@ -4,6 +4,8 @@
 
 **Grup:** 80. Grup – Nisa Yazoğlu
 
+**GitHub deposu:** https://github.com/nisa-yazoglu/uretici-tuketici-kilitlenme-tespiti
+
 ## Derleme ve çalıştırma
 
 ```sh

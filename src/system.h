@@ -1,6 +1,3 @@
-/*
- * system.h - Tüm modüllerin paylaştığı veri yapıları.
- */
 #ifndef SYSTEM_H
 #define SYSTEM_H
 
@@ -14,43 +11,39 @@
 #define NAME_LEN    16
 #define NO_ONE      (-1)
 
-/* Tampondan geçen veri öğesi. */
 typedef struct {
-    uint64_t id;          /* sistem genelinde benzersiz kimlik (doğrulama için) */
-    int      value;       /* üretilen tamsayı */
-    int64_t  enqueued_ns; /* tampona son eklenme anı */
+    uint64_t id;
+    int      value;
+    int64_t  enqueued_ns;
 } Item;
 
-/* Sınırlı tampon: dairesel dizi + bir mutex + iki koşul değişkeni. */
 typedef struct {
     char name[NAME_LEN];
     int  id;
     int  capacity;
     Item *items;
-    int  head;                 /* çıkarılacak sıradaki öğe */
-    atomic_int count;          /* yalnızca mutex altında yazılır; izleyici okur */
+    int  head;
+    atomic_int count;
 
-    pthread_mutex_t mutex;     /* loglarda "R_<ad>" olarak geçer */
-    pthread_cond_t  not_empty; /* tüketiciler burada bekler */
-    pthread_cond_t  not_full;  /* üreticiler burada bekler */
+    pthread_mutex_t mutex;
+    pthread_cond_t  not_empty;
+    pthread_cond_t  not_full;
 
-    int owner;                 /* kilit sahibi iş parçacığı (kayıt mutex'i korur) */
+    int owner;
 
-    /* --- mutex altında güncellenen istatistikler --- */
-    int      inside;           /* kritik bölgedeki iş parçacığı sayısı (hep <= 1 olmalı) */
-    uint64_t violations;       /* karşılıklı dışlama ihlali sayısı (0 olmalı) */
+    int      inside;
+    uint64_t violations;
     uint64_t puts, gets;
     int      max_count;
-    int64_t  residence_ns;     /* öğelerin tamponda geçirdiği toplam süre */
+    int64_t  residence_ns;
     int64_t  last_change_ns;
-    double   fill_integral;    /* doluluk x süre (ortalama doluluk için) */
+    double   fill_integral;
 
     atomic_ulong lock_requests, lock_contentions;
 } Buffer;
 
 typedef enum { ROLE_PRODUCER, ROLE_CONSUMER, ROLE_TRANSFER } Role;
 
-/* İzleyicinin gördüğü iş parçacığı durumu. */
 typedef enum { ST_RUNNING, ST_WAIT_LOCK, ST_WAIT_DATA, ST_WAIT_SPACE, ST_DONE } State;
 
 struct System;
@@ -59,24 +52,22 @@ typedef struct {
     char name[NAME_LEN];
     int  id;
     Role role;
-    int  in, out;              /* tampon indisleri; yoksa NO_ONE */
-    long interval_ms;          /* üretim aralığı / tüketim süresi; -1: verilmedi */
+    int  in, out;
+    long interval_ms;
     pthread_t thread;
     struct System *sys;
 
-    /* --- kayıt mutex'i ile korunan durum --- */
     State    state;
-    int      wait_buffer;      /* beklenen tampon/kilit */
+    int      wait_buffer;
     int64_t  wait_since_ns;
-    uint64_t wait_seq;         /* her yeni beklemede artar */
+    uint64_t wait_seq;
     bool     block_reported;
-    uint64_t times_chosen;     /* kaç kez kurban seçildi */
-    atomic_bool victim;        /* izleyici: "elindeki kilidi bırak" */
+    uint64_t times_chosen;
+    atomic_bool victim;
 
-    /* --- yalnızca iş parçacığının kendisi yazar, join sonrası okunur --- */
     uint64_t produced, consumed, moved, dropped, aborted;
-    uint64_t operations;       /* tamamlanan tampon işlemi sayısı */
-    uint64_t id_sum_in, id_sum_out; /* kayıp/çift öğe denetimi */
+    uint64_t operations;
+    uint64_t id_sum_in, id_sum_out;
     int64_t  lock_wait_ns, data_wait_ns, space_wait_ns;
 } Worker;
 
@@ -86,23 +77,20 @@ typedef struct System {
     Worker workers[MAX_WORKERS];
     int    worker_count;
 
-    /* --- yapılandırma --- */
     long duration_s;
-    bool opposite_locks;       /* kilit:zit  -> iç içe, zıt sıralı kilit alma */
-    long hold_ms;              /* tut:n      -> ilk kilit elde iken çalışma süresi */
-    bool recovery;             /* kurtarma:1 -> tespitten sonra kurban seç */
-    long monitor_ms;           /* izleme:n   -> kilitlenme tarama aralığı */
+    bool opposite_locks;
+    long hold_ms;
+    bool recovery;
+    long monitor_ms;
 
-    /* --- çalışma zamanı --- */
     atomic_bool  stop;
     atomic_ulong next_id;
-    pthread_mutex_t registry;  /* state/owner tablosunu korur */
+    pthread_mutex_t registry;
     int64_t start_ns, end_ns;
 
-    /* --- izleyici sonuçları --- */
     uint64_t deadlocks, recoveries;
-    double   first_deadlock_s; /* <0: hiç olmadı */
-    int64_t  detect_delay_ns;  /* döngü oluşumu ile tespit arası toplam süre */
+    double   first_deadlock_s;
+    int64_t  detect_delay_ns;
     atomic_bool monitor_stop;
 } System;
 

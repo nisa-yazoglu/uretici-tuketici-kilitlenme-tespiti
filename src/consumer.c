@@ -1,15 +1,3 @@
-/*
- * consumer.c - Tüketici ve aktarıcı iş parçacıkları.
- *
- *  - Tüketici (A>C1)   : öğeyi alır, interval_ms kadar "işler".
- *  - Aktarıcı (B>C3>A) : öğeyi alır, işler ve diğer tampona ekler.
- *
- * Aktarıcının iki çalışma biçimi vardır:
- *  - güvenli (varsayılan): aynı anda en fazla BİR tampon kilidi tutar; "tut ve
- *    bekle" koşulu oluşmadığından mutex kilitlenmesi yapısal olarak imkânsızdır.
- *  - zıt: kaynak kilidini bırakmadan hedef kilidini ister. A>C>B ile B>C>A
- *    birlikte çalışınca kilitler zıt sırada alınır ve kilitlenme oluşur.
- */
 #include "consumer.h"
 
 #include "buffer.h"
@@ -22,7 +10,6 @@ static void finish(Worker *w)
     pthread_mutex_unlock(&w->sys->registry);
 }
 
-/* Güvenli kip: al -> kilidi bırak -> işle -> ekle. */
 static Result transfer_safe(Worker *w)
 {
     System *sys = w->sys;
@@ -35,14 +22,12 @@ static Result transfer_safe(Worker *w)
     if (r == RES_OK) {
         w->moved++;
     } else {
-        /* Kapanış anında elde kalan öğe: doğrulama hesabında ayrıca sayılır. */
         w->dropped++;
         w->id_sum_out += item.id;
     }
     return r;
 }
 
-/* Zıt kip: kaynak kilidini tutarken hedef kilidini ister (bilerek hatalı tasarım). */
 static Result transfer_nested(Worker *w)
 {
     System *sys = w->sys;
@@ -56,11 +41,10 @@ static Result transfer_nested(Worker *w)
         buffer_unlock(src, w);
         return r;
     }
-    sleep_ms(sys->hold_ms, &sys->stop); /* kritik bölgede yapılan iş */
+    sleep_ms(sys->hold_ms, &sys->stop);
 
-    r = buffer_lock(dst, w); /* <-- TUT VE BEKLE: kilitlenmenin oluştuğu nokta */
+    r = buffer_lock(dst, w);
     if (r != RES_OK) {
-        /* Kurban seçildik ya da kapanıyoruz: elimizdeki kilidi bırak (geri çekil). */
         buffer_unlock(src, w);
         return r;
     }
@@ -77,7 +61,6 @@ static Result transfer_nested(Worker *w)
     buffer_unlock(src, w);
 
     if (full) {
-        /* Hedef dolu: iki kilidi de bıraktıktan sonra yalnızca hedefte yer bekle. */
         r = buffer_lock(dst, w);
         if (r == RES_OK) {
             r = buffer_wait_space(dst, w);
@@ -97,7 +80,7 @@ static Result consume_one(Worker *w)
         return r;
     w->consumed++;
     w->id_sum_out += item.id;
-    sleep_ms(w->interval_ms, &w->sys->stop); /* hesaplama benzetimi */
+    sleep_ms(w->interval_ms, &w->sys->stop);
     return RES_OK;
 }
 
@@ -118,8 +101,6 @@ void *consumer_main(void *arg)
         if (r == RES_STOP)
             break;
         if (r == RES_VICTIM) {
-            /* Kurban geri çekilir ve işi baştan dener; öğe tamponda kaldığı
-             * için veri kaybı olmaz. Bekleme, aynı döngüye hemen girilmesini önler. */
             w->aborted++;
             atomic_store(&w->victim, false);
             log_event(LOG_ONEMLI, "KURTARMA", "%s geri çekildi, kilidini bıraktı ve yeniden deneyecek",

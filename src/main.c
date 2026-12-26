@@ -1,7 +1,3 @@
-/*
- * main.c - Programın giriş noktası: yapılandırmayı okur, iş parçacıklarını
- * başlatır, süre dolunca düzenli biçimde kapatır ve özet raporu üretir.
- */
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -18,7 +14,6 @@
 #include "producer.h"
 #include "system.h"
 
-/* Ctrl+C geldiğinde kurulur; ana döngü denetler. */
 static atomic_bool interrupted = false;
 
 static void on_signal(int sig)
@@ -43,7 +38,6 @@ static double cpu_seconds(void)
            (double)(u.ru_utime.tv_usec + u.ru_stime.tv_usec) / 1e6;
 }
 
-/* Süre dolana ya da Ctrl+C gelene kadar bekler. */
 static void wait_for_end(const System *sys)
 {
     int64_t end = sys->start_ns + sys->duration_s * NS_PER_S;
@@ -91,8 +85,6 @@ static int run(System *sys, const char *label, const char *csv)
         }
     }
 
-    /* Önce izleyici durur: kapanış sırasındaki geçici beklemeler
-     * kilitlenme sanılmasın. Sonra iş parçacıkları bırakılır. */
     if (monitoring) {
         atomic_store(&sys->monitor_stop, true);
         pthread_join(monitor, NULL);
@@ -150,7 +142,6 @@ int main(int argc, char **argv)
     sigaction(SIGINT, &sa, NULL);
     sigaction(SIGTERM, &sa, NULL);
 
-    /* Etiket: yapılandırma dosyasının uzantısız adı */
     const char *base = strrchr(argv[optind], '/');
     char label[64];
     snprintf(label, sizeof label, "%s", base ? base + 1 : argv[optind]);

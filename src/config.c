@@ -1,23 +1,3 @@
-/*
- * config.c - Yapılandırma dosyası ayrıştırıcısı.
- *
- * Desteklenen satırlar (// sonrası yorumdur, boşluklar önemsizdir):
- *   A[22]        A tamponunun boyutu
- *   t:20         çalışma süresi (sn)
- *   P1>A         P1 üreticisi A tamponuna yazar
- *   A>C1         C1 tüketicisi A tamponundan okur
- *   B>C3>A       C3, B'den okuyup A'ya yazar (aktarıcı)
- *   P1:2         P1'in aralığı / C1'in işlem süresi (ms)
- * İsteğe bağlı ek ayarlar:
- *   kilit:zit    aktarıcılar iki kilidi iç içe alır (kilitlenme deneyi)
- *   kilit:guvenli  (varsayılan) aynı anda en fazla bir kilit tutulur
- *   tut:1        iç içe kipte ilk kilit elde iken geçen süre (ms)
- *   kurtarma:1   kilitlenme tespit edilince bir kurban seçilir
- *   izleme:100   kilitlenme tarama aralığı (ms)
- *
- * Dosya üç geçişte işlenir (tamponlar ve ayarlar, bağlantılar, süreler);
- * böylece satırların dosyadaki sırası önemli olmaz.
- */
 #include "config.h"
 
 #include <ctype.h>
@@ -42,7 +22,6 @@ static int fail(int line_no, const char *msg, const char *detail)
     return -1;
 }
 
-/* Yorumu ve tüm boşluk karakterlerini siler. */
 static void normalize(char *s)
 {
     char *comment = strstr(s, "//");
@@ -55,7 +34,6 @@ static void normalize(char *s)
     *w = '\0';
 }
 
-/* Tüm metnin [min,max] aralığında bir tamsayı olmasını şart koşar. */
 static int parse_long(const char *s, long min, long max, long *out)
 {
     char *end;
@@ -94,7 +72,6 @@ static int find_worker(const System *sys, const char *name)
     return NO_ONE;
 }
 
-/* "A[22]" satırını işler. */
 static int parse_buffer(System *sys, const Line *ln)
 {
     char name[MAX_LINE];
@@ -122,7 +99,6 @@ static int parse_buffer(System *sys, const Line *ln)
     return 0;
 }
 
-/* "anahtar:değer" bir genel ayarsa işler (1), değilse 0, hatada -1 döner. */
 static int parse_setting(System *sys, const Line *ln)
 {
     char key[MAX_LINE];
@@ -164,7 +140,6 @@ static int parse_setting(System *sys, const Line *ln)
     return 0;
 }
 
-/* "P1>A", "A>C1" ve "B>C3>A" satırlarını işler. */
 static int parse_link(System *sys, const Line *ln)
 {
     char text[MAX_LINE];
@@ -219,7 +194,6 @@ static int parse_link(System *sys, const Line *ln)
     return 0;
 }
 
-/* "P1:2" satırını işler. */
 static int parse_interval(System *sys, const Line *ln)
 {
     char name[MAX_LINE];
@@ -234,7 +208,6 @@ static int parse_interval(System *sys, const Line *ln)
     return 0;
 }
 
-/* Yapılandırmanın bir bütün olarak anlamlı olup olmadığını denetler. */
 static int validate(System *sys)
 {
     if (sys->buffer_count == 0 || sys->duration_s == 0) {
@@ -267,7 +240,6 @@ static int validate(System *sys)
     return 0;
 }
 
-/* Dosyadaki boş olmayan satırları temizlenmiş olarak okur; satır sayısı ya da -1. */
 static int read_lines(const char *path, Line *lines)
 {
     FILE *f = fopen(path, "r");
@@ -283,7 +255,6 @@ static int read_lines(const char *path, Line *lines)
             status = fail(no, "satır çok uzun", "...");
             break;
         }
-        /* Windows düzenleyicilerinin eklediği UTF-8 BOM işaretini atla. */
         char *s = (no == 1 && strncmp(raw, "\xEF\xBB\xBF", 3) == 0) ? raw + 3 : raw;
         normalize(s);
         if (*s == '\0')
@@ -312,7 +283,6 @@ int config_load(const char *path, System *sys)
     int n = read_lines(path, lines);
     int status = n < 0 ? -1 : 0;
 
-    /* 1. geçiş: tamponlar ve genel ayarlar (işlenen satır boşaltılır) */
     for (int i = 0; status == 0 && i < n; i++) {
         if (strchr(lines[i].text, '[')) {
             status = parse_buffer(sys, &lines[i]);
@@ -327,13 +297,11 @@ int config_load(const char *path, System *sys)
             status = fail(lines[i].no, "anlaşılamayan satır", lines[i].text);
         }
     }
-    /* 2. geçiş: üretici-tüketici bağlantıları */
     for (int i = 0; status == 0 && i < n; i++)
         if (strchr(lines[i].text, '>')) {
             status = parse_link(sys, &lines[i]);
             lines[i].text[0] = '\0';
         }
-    /* 3. geçiş: iş parçacığı süreleri */
     for (int i = 0; status == 0 && i < n; i++)
         if (lines[i].text[0] != '\0')
             status = parse_interval(sys, &lines[i]);

@@ -1,6 +1,3 @@
-/*
- * utils.c - Zaman, uyku ve loglama işlevlerinin gerçekleştirimi.
- */
 #include "utils.h"
 
 #include <errno.h>
@@ -9,15 +6,12 @@
 #include <stdio.h>
 #include <time.h>
 
-/* Kapanış isteğinin en geç bu kadar sürede fark edilmesi hedeflenir. */
 #define SLEEP_SLICE_MS 100
 
 static FILE *log_file = NULL;
 static int log_quiet = 0;
 static int64_t log_start_ns = 0;
 
-/* Satırların birbirine karışmasını önler. Bu kilit "yaprak" kilittir: tutulurken
- * başka hiçbir kilit alınmaz, dolayısıyla kilitlenmeye katılamaz. */
 static pthread_mutex_t log_mutex = PTHREAD_MUTEX_INITIALIZER;
 
 int64_t now_ns(void)
@@ -40,13 +34,11 @@ void deadline_after_ms(struct timespec *ts, int clock_id, long ms)
 
 void sleep_ms(long ms, const atomic_bool *stop)
 {
-    /* sleep() yalnızca saniye çözünürlüğündedir; yapılandırma milisaniye
-     * istediği için aynı ailenin nanosleep() çağrısı kullanılır. */
     while (ms > 0 && !(stop && atomic_load(stop))) {
         long part = ms > SLEEP_SLICE_MS ? SLEEP_SLICE_MS : ms;
         struct timespec req = { part / 1000, (part % 1000) * NS_PER_MS };
         while (nanosleep(&req, &req) == -1 && errno == EINTR)
-            ; /* sinyalle bölünürse kalan süre kadar devam et */
+            ;
         ms -= part;
     }
 }
@@ -60,7 +52,6 @@ int log_open(const char *path, int quiet_console)
     log_file = fopen(path, "w");
     if (log_file == NULL)
         return -1;
-    /* Büyük arabellek: disk erişiminin ölçümlere etkisini azaltır. */
     setvbuf(log_file, NULL, _IOFBF, 1 << 20);
     return 0;
 }
@@ -87,7 +78,6 @@ void log_event(LogLevel level, const char *tag, const char *fmt, ...)
     va_end(ap);
 
     pthread_mutex_lock(&log_mutex);
-    /* Zaman damgası kilit içinde alınır: satır sırası ile zaman sırası aynı kalır. */
     double t = (double)(now_ns() - log_start_ns) / NS_PER_S;
     if (to_console)
         printf("[%10.4f] %-10s %s\n", t, tag, msg);
